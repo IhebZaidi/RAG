@@ -10,6 +10,13 @@ Le **RAG Project** (Retrieval-Augmented Generation) est une application web qui 
 
 ![Image RAG](assets/images/RAG-screenshot.png)
 
+## Comment ça marche
+
+1. Le texte du CV (PDF ou DOCX) est extrait, puis découpé en morceaux de 200 mots.
+2. Chaque morceau est transformé en vecteur avec `all-MiniLM-L6-v2`, puis indexé avec **FAISS**.
+3. Les morceaux les plus proches de la question sont retrouvés.
+4. Le modèle **Phi-3.5-mini-instruct** rédige la réponse à partir de ces morceaux.
+
 ## Table des Matières
 
 - [Aperçu du Projet](#aperçu-du-projet)
@@ -74,14 +81,14 @@ Le projet est structuré de manière modulaire, avec une séparation claire entr
 Le backend est basé sur **FastAPI**, un framework web Python, qui gère les principales fonctionnalités de l'application telles que le téléchargement de fichiers PDF DOCS, l'extraction de texte, et la génération de réponses.
 
 #### Endpoints API
-- **POST `/upload`** : Permet de télécharger un fichier cv PDF DOCS sur le serveur.
-- **POST `/question`** : Permet à l'utilisateur de poser une question. Le backend génère une réponse basée sur le contenu du PDF DOCS téléchargé.
+- **POST `/upload/`** : Permet de télécharger un fichier cv PDF DOCS sur le serveur.
+- **POST `/ask-question/`** : Permet à l'utilisateur de poser une question. Le backend génère une réponse basée sur le contenu du PDF DOCS téléchargé.
 
 ### Installation et Démarrage (Backend)
 1. Clonez le dépôt :  
    ```bash
-   git clone <https://github.com/IhebZaidi/RAG.git>
-   cd rag-backend
+   git clone https://github.com/IhebZaidi/RAG.git
+   cd RAG/rag-backend
    ```
 2. Installez les dépendances :  
    ```bash
@@ -107,8 +114,8 @@ Le frontend est une application **Angular** qui offre une interface utilisateur 
 ### Installation et Démarrage (Frontend)
 1. Clonez le dépôt :  
    ```bash
-   git clone <https://github.com/IhebZaidi/RAG.git>
-   cd rag-frontend
+   git clone https://github.com/IhebZaidi/RAG.git
+   cd RAG/rag-frontend
    ```
 2. Installez les dépendances :  
    ```bash

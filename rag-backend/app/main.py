@@ -7,7 +7,10 @@ app = FastAPI()
 # Configuration CORS
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:4200"],  # Origine du frontend Angular
+    allow_origins=[
+        "http://localhost:4200",  # Frontend en développement (ng serve)
+        "http://localhost",  # Frontend avec Docker Compose (port 80)
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
